@@ -107,10 +107,11 @@ def get_domain_rating(target, use_cache=True, retries=3):
                 "error": "AHREFS_API_KEY not set (free key: ahrefs.com -> "
                          "Account settings -> API keys)"}
 
-    # Ahrefs rolled out DR4 on 2026-12-01. The free endpoint returns DR3 unless
-    # version=dr4 is passed, so the default here follows the live model rather
-    # than the legacy one.
-    params = {'target': key, 'output': 'json', 'version': os.environ.get('AHREFS_DR_VERSION', 'dr4')}
+    # DR4 was previewed on 2026-11-05 and its rollout was delayed on 2026-12-01:
+    # Ahrefs' dashboard and API still return DR3. Default to DR3 so our numbers
+    # match what a user sees in Ahrefs; set AHREFS_DR_VERSION=dr4 to read the
+    # preview model instead (not comparable with DR3).
+    params = {'target': key, 'output': 'json', 'version': os.environ.get('AHREFS_DR_VERSION', 'dr3')}
     url = f"{AHREFS_DR_URL}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={
         "Authorization": f"Bearer {AHREFS_API_KEY}",
