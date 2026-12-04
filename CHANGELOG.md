@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.4.13 — 2026-12-04
+
+**DR4 support in `domain_rating`. Ahrefs changed what Domain Rating means on 1
+December 2026, and the free endpoint kept answering with the old model.**
+
+The public `domain-rating-free` endpoint now takes a `version` parameter: without
+it you still get DR3, the pre-December model that counted every linking domain.
+DR4 only counts links from domains Ahrefs estimates have organic search traffic,
+and it scores subdomains separately, so roughly half as many domains carry a score
+at all. Numbers from the two models are not comparable.
+
+`python -m zens_ink.domain_rating` now sends `version=dr4` on every request. Set
+`AHREFS_DR_VERSION=dr3` to compare against cached history, and re-run with
+`--no-cache` when a decision depends on the number: cached values may predate the
+switch.
+
 ## v1.4.12 — 2026-11-16
 
 **Agent Skills distribution — the toolkit now installs into any agent, not just
